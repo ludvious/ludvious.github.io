@@ -2,13 +2,13 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import SocialList from "@/components/SocialList.astro";
 import PostPreview from "@/components/blog/PostPreview.astro";
-import Note from "@/components/note/Note.astro";
+import Project from "@/components/project/Project.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
 // Posts
-const MAX_POSTS = 10;
+const MAX_POSTS = 7;
 const allPosts = await getAllPosts();
 const allPostsByDate = allPosts
 	.sort(collectionDateSort)
@@ -16,17 +16,18 @@ const allPostsByDate = allPosts
 
 // Notes
 const MAX_NOTES = 5;
-const allNotes = await getCollection("note");
+const allNotes = await getCollection("project");
 const latestNotes = allNotes.sort(collectionDateSort).slice(0, MAX_NOTES);
 ---
 
-<PageLayout meta={{ title: "Home" }}>
+<PageLayout meta={{ title: "" }}>
 	<section>
 		<h1 class="title mb-6">Hi there!</h1>
 		<p class="mb-4">
 			Welcome to my nerdposting blog! I am an enthusiast of IT and tech world. Newly graduated in
-			MSc Cybersecurity and AI at the University of Perugia. Currently i will share mostly my
-			progress in skill, studies, personal projects and university projects. I hope to grow my
+			MSc Cybersecurity and AI at the University of Perugia. enthusiast of IoT, cybersecurity and
+			computer security, AI, cyberintelligence and computer forensics. Currently i will share mostly
+			my progress in skill, studies, personal projects and university projects. I hope to grow my
 			education and skill for top up here new experiences of my career to sharing w you.
 		</p>
 		<SocialList />
@@ -47,12 +48,12 @@ const latestNotes = allNotes.sort(collectionDateSort).slice(0, MAX_NOTES);
 		latestNotes.length > 0 && (
 			<section class="mt-16">
 				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/notes/">Projects</a>
+					<a href="/projects/">Projects</a>
 				</h2>
 				<ul class="space-y-6" role="list">
-					{latestNotes.map((note) => (
+					{latestNotes.map((project) => (
 						<li>
-							<Note note={note} as="h3" isPreview />
+							<Project project={project} as="h3" isPreview />
 						</li>
 					))}
 				</ul>
