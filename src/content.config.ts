@@ -40,6 +40,7 @@ const project = defineCollection({
 	loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
 	schema: baseSchema.extend({
 		description: z.string().optional(),
+		repositoryLink: z.string(),
 		publishDate: z
 			.string()
 			.or(z.date())

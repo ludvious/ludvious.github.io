@@ -14,10 +14,10 @@ const allPostsByDate = allPosts
 	.sort(collectionDateSort)
 	.slice(0, MAX_POSTS) as CollectionEntry<"post">[];
 
-// Notes
-const MAX_NOTES = 5;
-const allNotes = await getCollection("project");
-const latestNotes = allNotes.sort(collectionDateSort).slice(0, MAX_NOTES);
+// Project
+const MAX_PROJECTS = 3;
+const allProjects = await getCollection("project");
+const latestProjects = allProjects.sort(collectionDateSort).slice(0, MAX_PROJECTS);
 ---
 
 <PageLayout meta={{ title: "" }}>
@@ -45,13 +45,13 @@ const latestNotes = allNotes.sort(collectionDateSort).slice(0, MAX_NOTES);
 		</ul>
 	</section>
 	{
-		latestNotes.length > 0 && (
+		latestProjects.length > 0 && (
 			<section class="mt-16">
 				<h2 class="title text-accent mb-6 text-xl">
 					<a href="/projects/">Projects</a>
 				</h2>
 				<ul class="space-y-6" role="list">
-					{latestNotes.map((project) => (
+					{latestProjects.map((project) => (
 						<li>
 							<Project project={project} as="h3" isPreview />
 						</li>

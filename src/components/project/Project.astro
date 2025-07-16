@@ -2,6 +2,7 @@
 import { type CollectionEntry, render } from "astro:content";
 //import FormattedDate from "@/components/FormattedDate.astro";
 import type { HTMLTag, Polymorphic } from "astro/types";
+import { Icon } from "astro-icon/components";
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 	project: CollectionEntry<"project">;
@@ -12,23 +13,8 @@ const { as: Tag = "div", project, isPreview = false } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<article
-	class:list={[isPreview && "bg-global-text/5 inline-grid rounded-md px-4 py-3"]}
-	data-pagefind-body={isPreview ? false : true}
->
-	<Tag class="title" class:list={{ "text-base": isPreview }}>
-		{
-			isPreview ? (
-				<a class="cactus-link" href={`/projects/${project.id}/`}>
-					{project.data.title}
-				</a>
-			) : (
-				<>{project.data.title}</>
-			)
-		}
-	</Tag>
-	{
-		/*<FormattedDate
+{
+	/*<FormattedDate
 		dateTimeOptions={{
 			hour: "2-digit",
 			minute: "2-digit",
@@ -38,11 +24,54 @@ const { Content } = await render(project);
 		}}
 		date={project.data.publishDate}
 	/>*/
-	}
-	<div
-		class="prose prose-sm prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
-		class:list={{ "line-clamp-6": isPreview }}
-	>
-		<Content />
-	</div>
-</article>
+}
+{
+	isPreview ? (
+		<article data-pagefind-body={isPreview ? false : true}>
+			<Tag class:list={{ "text-base": isPreview }}>
+				{isPreview ? (
+					<a class="cactus-link" href={`/projects/${project.id}/`}>
+						{project.data.title}
+					</a>
+				) : (
+					<>{project.data.title}</>
+				)}
+			</Tag>
+			<div
+				class="prose prose-sm prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
+				class:list={{ "line-clamp-6": isPreview }}
+			/>
+		</article>
+	) : (
+		<article
+			class="bg-global-text/5 inline-grid rounded-md px-4 py-3"
+			data-pagefind-body={isPreview ? false : true}
+		>
+			<Tag class="title" class:list={{ "text-base": isPreview }}>
+				{isPreview ? (
+					<a class="cactus-link" href={`/projects/${project.id}/`}>
+						{project.data.title}
+					</a>
+				) : (
+					<>{project.data.title}</>
+				)}
+			</Tag>
+			<div
+				class="prose prose-sm prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
+				class:list={{ "line-clamp-6": isPreview }}
+			>
+				<Content />
+			</div>
+			<li class="flex">
+				<a class="hover:text-link inline-block" href={project.data.repositoryLink}>
+					<Icon
+						aria-hidden="true"
+						class="h-10 w-12"
+						focusable="false"
+						name="octicon:logo-github-24"
+					/>
+				</a>
+			</li>
+		</article>
+	)
+}
