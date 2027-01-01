@@ -1,31 +1,20 @@
 ---
-import { getCollection } from "astro:content";
-
-import Project from "@/components/project/Project.astro";
-import PageLayout from "@/layouts/Base.astro";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProjectPage from "@/components/project/ProjectPage.astro";
+import { getProjectsByLocale } from "@/data/project";
+import { getSlug } from "@/utils/i18n";
 
-// if you're using an adaptor in SSR mode, getStaticPaths wont work -> https://docs.astro.build/en/guides/routing/#modifying-the-slug-example-for-ssr
 export const getStaticPaths = (async () => {
-	const allNotes = await getCollection("project");
-	return allNotes.map((project) => ({
-		params: { slug: project.id },
+	const projects = await getProjectsByLocale("en");
+	return projects.map((project) => ({
+		params: { slug: getSlug(project.id) },
 		props: { project },
 	}));
 }) satisfies GetStaticPaths;
 
-export type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { project } = Astro.props;
-
-const meta = {
-	description:
-		project.data.description ||
-		`Read about my project posted on: ${project.data.publishDate.toLocaleDateString()}`,
-	title: project.data.title,
-};
 ---
 
-<PageLayout meta={meta}>
-	<Project as="h1" project={project} />
-</PageLayout>
+<ProjectPage project={project} />

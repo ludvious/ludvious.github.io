@@ -1,4 +1,5 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { getLocale, type Locale } from "@/utils/i18n";
 
 /** filter out draft posts based on the environment */
 export async function getAllPosts(): Promise<CollectionEntry<"post">[]> {
@@ -7,50 +8,12 @@ export async function getAllPosts(): Promise<CollectionEntry<"post">[]> {
 	});
 }
 
-/** Get tag metadata by tag name */
-export async function getTagMeta(tag: string): Promise<CollectionEntry<"tags"> | undefined> {
-	const tagEntries = await getCollection("tags", (entry) => {
-		return entry.id === tag;
-	});
-	return tagEntries[0];
+export async function getPostsByLocale(locale: Locale): Promise<CollectionEntry<"post">[]> {
+	const posts = await getAllPosts();
+	return posts.filter((post) => getLocale(post.id) === locale);
 }
 
-/** groups posts by year (based on option siteConfig.sortPostsByUpdatedDate), using the year as the key
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- */
+/** groups posts by year, using the year as the key */
 export function groupPostsByYear(posts: CollectionEntry<"post">[]) {
-	return posts.reduce<Record<string, CollectionEntry<"post">[]>>((acc, post) => {
-		const year = post.data.publishDate.getFullYear();
-		if (!acc[year]) {
-			acc[year] = [];
-		}
-		acc[year]?.push(post);
-		return acc;
-	}, {});
-}
-
-/** returns all tags created from posts (inc duplicate tags)
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- *  */
-export function getAllTags(posts: CollectionEntry<"post">[]) {
-	return posts.flatMap((post) => [...post.data.tags]);
-}
-
-/** returns all unique tags created from posts
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- *  */
-export function getUniqueTags(posts: CollectionEntry<"post">[]) {
-	return [...new Set(getAllTags(posts))];
-}
-
-/** returns a count of each unique tag - [[tagName, count], ...]
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- *  */
-export function getUniqueTagsWithCount(posts: CollectionEntry<"post">[]): [string, number][] {
-	return [
-		...getAllTags(posts).reduce(
-			(acc, t) => acc.set(t, (acc.get(t) ?? 0) + 1),
-			new Map<string, number>(),
-		),
-	].sort((a, b) => b[1] - a[1]);
+	return Object.groupBy(posts, (post) => post.data.publishDate.getFullYear().toString());
 }

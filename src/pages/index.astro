@@ -1,48 +1,45 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import SocialList from "@/components/SocialList.astro";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import Project from "@/components/project/Project.astro";
-import { getAllPosts } from "@/data/post";
+import SocialList from "@/components/SocialList.astro";
+import { getPostsByLocale } from "@/data/post";
+import { getProjectsByLocale } from "@/data/project";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
-// Posts
-const MAX_POSTS = 7;
-const allPosts = await getAllPosts();
-const allPostsByDate = allPosts
-	.sort(collectionDateSort)
-	.slice(0, MAX_POSTS) as CollectionEntry<"post">[];
+const MAX_POSTS = 5;
+const latestPosts = (await getPostsByLocale("en")).sort(collectionDateSort).slice(0, MAX_POSTS);
 
-// Project
 const MAX_PROJECTS = 3;
-const allProjects = await getCollection("project");
-const latestProjects = allProjects.sort(collectionDateSort).slice(0, MAX_PROJECTS);
+const latestProjects = (await getProjectsByLocale("en"))
+	.sort(collectionDateSort)
+	.slice(0, MAX_PROJECTS);
 ---
 
-<PageLayout meta={{ title: "" }}>
+<PageLayout meta={{ title: "Home" }}>
 	<section>
-		<h1 class="title mb-6">Hi there!</h1>
+		<h1 class="title mb-6">Hi, I'm Ludovico</h1>
 		<p class="mb-4">
-			Welcome to my nerdposting blog! I am an enthusiast of IT and tech world. Newly graduated in
-			MSc Cybersecurity and AI at the University of Perugia. enthusiast of IoT, cybersecurity and
-			computer security, AI, cyberintelligence and computer forensics. Currently i will share mostly
-			my progress in skill, studies, personal projects and university projects. I hope to grow my
-			education and skill for top up here new experiences of my career to sharing w you.
+			I'm a cybersecurity and AI enthusiast with a Master's degree in Cybersecurity and Artificial
+			Intelligence from the University of Perugia. Here I collect projects, write-ups and notes on
+			cybersecurity, computer systems, AI and everything I learn along the way.
 		</p>
 		<SocialList />
 	</section>
 	<section class="mt-16">
 		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">Posts</a></h2>
-		<ul class="space-y-6" role="list">
+		<ul class="space-y-4" role="list">
 			{
-				allPostsByDate.map((p) => (
-					<li class="grid gap-2 sm:grid-cols-[auto_1fr]">
+				latestPosts.map((p) => (
+					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
 						<PostPreview post={p} />
 					</li>
 				))
 			}
 		</ul>
+		<p class="mt-4 text-sm">
+			<a class="cactus-link" href="/it/posts/">Posts in italiano →</a>
+		</p>
 	</section>
 	{
 		latestProjects.length > 0 && (
@@ -53,10 +50,13 @@ const latestProjects = allProjects.sort(collectionDateSort).slice(0, MAX_PROJECT
 				<ul class="space-y-6" role="list">
 					{latestProjects.map((project) => (
 						<li>
-							<Project project={project} as="h3" isPreview />
+							<Project project={project} isPreview />
 						</li>
 					))}
 				</ul>
+				<p class="mt-4 text-sm">
+					<a class="cactus-link" href="/it/projects/">Projects in italiano →</a>
+				</p>
 			</section>
 		)
 	}

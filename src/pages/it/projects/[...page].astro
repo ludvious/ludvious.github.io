@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { GetStaticPaths, Page } from "astro";
+import ProjectsListPage from "@/components/pages/ProjectsListPage.astro";
+import { getProjectsByLocale } from "@/data/project";
+import { collectionDateSort } from "@/utils/date";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const projects = (await getProjectsByLocale("it")).sort(collectionDateSort);
+	return paginate(projects, { pageSize: 10 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<CollectionEntry<"project">>;
+}
+
+const { page } = Astro.props;
+---
+
+<ProjectsListPage locale="it" page={page} />

@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -25,18 +25,16 @@ jobs:
           run_install: false
 
       - name: Setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-        # use astro check for issues
-      - name: Run Astro check
-        run: pnpm astro check
+      - name: Run checks
+        run: pnpm check
 
-        # ensure build works
       - name: Run Astro build
         run: pnpm build

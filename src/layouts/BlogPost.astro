@@ -3,7 +3,8 @@ import { type CollectionEntry, render } from "astro:content";
 
 import Masthead from "@/components/blog/Masthead.astro";
 import TOC from "@/components/blog/TOC.astro";
-import WebMentions from "@/components/blog/webmentions/index.astro";
+import { getPostsByLocale } from "@/data/post";
+import { alternateLocale, getLocale, getSlug, localeLabel, localePath } from "@/utils/i18n";
 
 import BaseLayout from "./Base.astro";
 
@@ -12,30 +13,36 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { ogImage, title, description, updatedDate, publishDate } = post.data;
-const socialImage = ogImage ?? `/og-image/${post.id}.png`;
+const { title, description, updatedDate, publishDate } = post.data;
+const locale = getLocale(post.id);
+const slug = getSlug(post.id);
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
 const { headings, remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
+
+const altLocale = alternateLocale(locale);
+const altPost = (await getPostsByLocale(altLocale)).find((p) => getSlug(p.id) === slug);
+const altHref = altPost ? localePath(altLocale, `/posts/${slug}/`) : undefined;
 ---
 
 <BaseLayout
 	meta={{
 		articleDate,
 		description,
-		ogImage: socialImage,
 		title,
 	}}
+	lang={locale}
 >
-	<article class="grow break-words" data-pagefind-body>
-		<div id="blog-hero" class="mb-12"><Masthead content={post} readingTime={readingTime} /></div>
-		<div class="flex flex-col gap-10 lg:flex-row lg:items-start">
+	<article class="grow break-words">
+		<div id="blog-hero" class="mb-12">
+			<Masthead content={post} readingTime={readingTime} altHref={altHref} altLabel={localeLabel(altLocale)} />
+		</div>
+		<div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
 			{!!headings.length && <TOC headings={headings} />}
 			<div
-				class="prose prose-sm prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-gray-600 prose-headings:hover:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
+				class="prose prose-sm prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-muted prose-headings:hover:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
 			>
 				<slot />
-				<WebMentions />
 			</div>
 		</div>
 	</article>

@@ -1,9 +1,10 @@
-import { getAllPosts } from "@/data/post";
-import { siteConfig } from "@/site.config";
 import rss from "@astrojs/rss";
+import { getPostsByLocale } from "@/data/post";
+import { siteConfig } from "@/site.config";
+import { getSlug } from "@/utils/i18n";
 
 export const GET = async () => {
-	const posts = await getAllPosts();
+	const posts = await getPostsByLocale("en");
 
 	return rss({
 		title: siteConfig.title,
@@ -13,7 +14,7 @@ export const GET = async () => {
 			title: post.data.title,
 			description: post.data.description,
 			pubDate: post.data.publishDate,
-			link: `posts/${post.id}/`,
+			link: `posts/${getSlug(post.id)}/`,
 		})),
 	});
 };

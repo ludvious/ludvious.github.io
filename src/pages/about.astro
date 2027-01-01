@@ -2,7 +2,7 @@
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
-	description: "",
+	description: "About Ludovico Guercio: education, certifications and interests.",
 	title: "About",
 };
 ---
@@ -10,40 +10,47 @@ const meta = {
 <PageLayout meta={meta}>
 	<h1 class="title mb-6">About</h1>
 	<div class="prose prose-sm prose-cactus max-w-none">
-		<h2>my brief funny bio is added into todo list :)</h2>
-		<h1>Background Education</h1>
+		<p>
+			I'm Ludovico Guercio, a computer science graduate with a Master's degree in Cybersecurity and
+			Artificial Intelligence from the University of Perugia. I'm interested in cybersecurity, IoT,
+			AI, cyberintelligence and computer forensics, and this site is where I share projects, write-ups
+			and things I learn along the way.
+		</p>
 
-		<h4>- High School Graduation</h4>
-		<h5>technical Institute of mechanics and design</h5>
+		<h2>Education</h2>
+		<ul>
+			<li>
+				<strong>Master's Degree in Cybersecurity and Artificial Intelligence</strong> — University of
+				Perugia
+			</li>
+			<li>
+				<strong>Bachelor's Degree in Computer Science</strong> — University of Camerino
+			</li>
+			<li>
+				<strong>High School Diploma</strong> — Technical Institute of Mechanics and Design
+			</li>
+		</ul>
 
-		<h4>- University of Camerino</h4>
-		<h5>Bachelor Degree Computer Science</h5>
-
-		<h4>- University of Perugia</h4>
-		<h5>Master Degree in Cybersecurity & Artificial Intelligent</h5>
-
-		<h4>Extra Course and Certification</h4>
-
-		<h5>- Google Digital Training : Fundamentals of Digital Marketing</h5>
-		<h6>
-			<em
-				><a href="https://learndigital.withgoogle.com/digitaltraining/course/digital-marketing"
-					>Course - link</a
-				></em
-			>
-		</h6>
-
-		<h5>- Cisco Network Accademy: Cybersecurity Essentials Course</h5>
-		<h6>
-			<em
-				><a
+		<h2>Certifications and courses</h2>
+		<ul>
+			<li>
+				<a
 					href="https://www.credly.com/badges/8a45407d-ba4c-46b3-a8e9-9645fa82c859/linked_in_profile"
-					>Badge - link</a
-				></em
-			>
-		</h6>
+					rel="noreferrer"
+					target="_blank">Cisco Networking Academy — Cybersecurity Essentials</a
+				>
+			</li>
+			<li>
+				<a
+					href="https://learndigital.withgoogle.com/digitaltraining/course/digital-marketing"
+					rel="noreferrer"
+					target="_blank">Google Digital Training — Fundamentals of Digital Marketing</a
+				>
+			</li>
+		</ul>
 
-		<h4>Platform</h4>
-		<h4><a href="https://app.hackthebox.com/profile/481343">HackTheBox Profile</a></h4>
+		<p>
+			You can also find me on <a href="/cv/">my CV page</a> or follow the links below.
+		</p>
 	</div>
 </PageLayout>

@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Page } from "astro";
+import Pagination from "@/components/Paginator.astro";
+import Project from "@/components/project/Project.astro";
+import PageLayout from "@/layouts/Base.astro";
+import { type Locale, localePath } from "@/utils/i18n";
+
+interface Props {
+	page: Page<CollectionEntry<"project">>;
+	locale: Locale;
+}
+
+const { page, locale } = Astro.props;
+
+const meta = {
+	description: "Projects and experiments.",
+	title: "Projects",
+};
+
+const paginationProps = {
+	...(page.url.prev && {
+		prevUrl: {
+			text: "← Previous Page",
+			url: page.url.prev,
+		},
+	}),
+	...(page.url.next && {
+		nextUrl: {
+			text: "Next Page →",
+			url: page.url.next,
+		},
+	}),
+};
+---
+
+<PageLayout meta={meta} lang={locale}>
+	<div class="mb-12 flex items-center gap-3">
+		<h1 class="title">Projects</h1>
+		<a class="cactus-link ms-auto text-sm" href={localePath(locale === "en" ? "it" : "en", "/projects/")}>
+			{locale === "en" ? "Italiano" : "English"}
+		</a>
+	</div>
+	<ul class="space-y-8 text-start" role="list">
+		{
+			page.data.map((project) => (
+				<li>
+					<Project project={project} isPreview />
+				</li>
+			))
+		}
+	</ul>
+	<Pagination {...paginationProps} />
+</PageLayout>

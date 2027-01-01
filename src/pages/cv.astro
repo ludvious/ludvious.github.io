@@ -1,0 +1,27 @@
+---
+import SocialList from "@/components/SocialList.astro";
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description: "Curriculum Vitae of Ludovico Guercio, available in English and Italian (PDF).",
+	title: "CV",
+};
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-6">Curriculum Vitae</h1>
+	<p class="mb-6">Download my CV as PDF:</p>
+	<div class="mb-10 flex flex-wrap gap-3">
+		<a
+			class="bg-accent inline-block rounded-md px-4 py-2 font-semibold text-white hover:opacity-90"
+			download="Ludovico_Guercio_CV_EN.pdf"
+			href="/cv/ludovico-guercio-cv-en.pdf">Download CV (English)</a
+		>
+		<a
+			class="bg-accent inline-block rounded-md px-4 py-2 font-semibold text-white hover:opacity-90"
+			download="Ludovico_Guercio_CV_IT.pdf"
+			href="/cv/ludovico-guercio-cv-it.pdf">Scarica CV (Italiano)</a
+		>
+	</div>
+	<SocialList />
+</PageLayout>

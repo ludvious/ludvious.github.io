@@ -1,59 +1,20 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import Pagination from "@/components/Paginator.astro";
-import Project from "@/components/project/Project.astro";
-import PageLayout from "@/layouts/Base.astro";
-import { collectionDateSort } from "@/utils/date";
+import type { CollectionEntry } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
+import ProjectsListPage from "@/components/pages/ProjectsListPage.astro";
+import { getProjectsByLocale } from "@/data/project";
+import { collectionDateSort } from "@/utils/date";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const MAX_NOTES_PER_PAGE = 10;
-	const allNotes = await getCollection("project");
-	return paginate(allNotes.sort(collectionDateSort), { pageSize: MAX_NOTES_PER_PAGE });
+	const projects = (await getProjectsByLocale("en")).sort(collectionDateSort);
+	return paginate(projects, { pageSize: 10 });
 }) satisfies GetStaticPaths;
 
 interface Props {
 	page: Page<CollectionEntry<"project">>;
-	uniqueTags: string[];
 }
 
 const { page } = Astro.props;
-
-const meta = {
-	description: "explore my projects",
-	title: "Projects",
-};
-
-const paginationProps = {
-	...(page.url.prev && {
-		prevUrl: {
-			text: "← Previous Page",
-			url: page.url.prev,
-		},
-	}),
-	...(page.url.next && {
-		nextUrl: {
-			text: "Next Page →",
-			url: page.url.next,
-		},
-	}),
-};
 ---
 
-<PageLayout meta={meta}>
-	<section>
-		<h1 class="title mb-6 flex items-center gap-3">
-			Projects <a class="text-accent" href="/projects/rss.xml" target="_blank"> </a>
-		</h1>
-		<ul class="mt-6 space-y-8 text-start">
-			{
-				page.data.map((project) => (
-					<li class="">
-						<Project project={project} as="h2" isPreview />
-					</li>
-				))
-			}
-		</ul>
-		<Pagination {...paginationProps} />
-	</section>
-</PageLayout>
+<ProjectsListPage locale="en" page={page} />

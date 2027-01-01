@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { GetStaticPaths, Page } from "astro";
+import PostsListPage from "@/components/pages/PostsListPage.astro";
+import { getPostsByLocale } from "@/data/post";
+import { collectionDateSort } from "@/utils/date";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const posts = (await getPostsByLocale("it")).sort(collectionDateSort);
+	return paginate(posts, {
+		pageSize: 10,
+		props: { pinnedPosts: posts.filter((p) => p.data.pinned).slice(0, 3) },
+	});
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<CollectionEntry<"post">>;
+	pinnedPosts: CollectionEntry<"post">[];
+}
+
+const { page, pinnedPosts } = Astro.props;
+---
+
+<PostsListPage locale="it" page={page} pinnedPosts={pinnedPosts} />
