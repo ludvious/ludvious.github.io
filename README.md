@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio, projects and write-ups of Ludovico Guercio, built with [Astro](https://astro.build) on a customized copy of [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus) (v8.3.0).
+Personal portfolio, projects and write-ups, built with [Astro](https://astro.build) on a customized copy of [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus) (v8.3.0).
 
 ## Stack
 
